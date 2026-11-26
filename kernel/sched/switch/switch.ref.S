@@ -304,8 +304,11 @@ FUNC_START H2K_switch .text.core.switch .p2align 5
 	// set SGP to NULL
 	sgp0 = r1
 
-	// set IMASK to receive all interrupts
-	r0 = #0
+	// set IMASK to receive all interrupts, but keep the VM IPI
+	// routing set by iassignw
+	r0 = imask
+	r1 = #VM_IPI_INTMASK
+	r0 = and(r0,r1)
 	imask = r0
 
 	// set TID to special value (-1)

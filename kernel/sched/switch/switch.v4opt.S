@@ -421,7 +421,7 @@ FUNC_START H2K_switch .text.core.switch .p2align 5
 #if CLUSTER_SCHED
 		memw(H2K_GP+#KG_wait_mask) |= r0
 #endif
-		r3:2 = combine(#0,#-1)
+		r2 = #-1
 	}
 	trace(DATA)
 #undef TRACE
@@ -433,6 +433,9 @@ FUNC_START H2K_switch .text.core.switch .p2align 5
 		r0 = ##0x00040000 // insert(r5,#3,#16)
 	}
 	ASM_BKL_UNLOCK(r4, r5, r6, p0)
+	// keep the VM IPI routing set by iassignw
+	r3 = IMASK
+	r3 = and(r3,#VM_IPI_INTMASK)
 	IMASK = r3
 	{
 		ssr = r0
